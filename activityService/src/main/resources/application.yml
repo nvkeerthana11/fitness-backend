@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: activityService
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/fitnessactivities
+      database: fitnessactivities
+
+server:
+  port: 8082
+
+
