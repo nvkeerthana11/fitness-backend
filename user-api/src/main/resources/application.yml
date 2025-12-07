@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: user-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fitness_user_db
+    username: postgres
+    password: admin@1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    datasource-platform: org.hibernate.dialect.PostgresSQLDialect
+
+
+
+
