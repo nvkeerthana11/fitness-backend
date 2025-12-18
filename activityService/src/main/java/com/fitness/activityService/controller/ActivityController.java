@@ -33,4 +33,6 @@ public class ActivityController {
         return ResponseEntity.ok(activityService.getActivities(activityId));
 
     }
+
+
 }

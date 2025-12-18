@@ -15,8 +15,14 @@ import java.util.List;
 public class ActivityService {
 
     private final ActivityRepository activityRepository;
+    private final UserValidationService userValidationService;
 
     public ActivityResponse trackActivity(ActivityRequest request) {
+        boolean isValidUser = Boolean.TRUE.equals(userValidationService.validateUser(request.userId()).block());
+        if (!isValidUser) {
+            throw new RuntimeException("invalid user" + request.userId());
+        }
+
         Activity activity = ActivityMapper.INSTANCE.toEntity(request);
         return ActivityMapper.INSTANCE.toDto(activityRepository.save(activity));
 
@@ -32,4 +38,6 @@ public class ActivityService {
         Activity activities = activityRepository.findById(activityId).orElseThrow(() -> new RuntimeException("no activity on this id"));
         return ActivityMapper.INSTANCE.toDto(activities);
     }
+
+
 }
