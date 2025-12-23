@@ -1,6 +1,7 @@
 package com.fitness.activityService.model;
 
 
+import com.fitness.activityService.enums.ActivityType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,7 +25,7 @@ import java.util.Map;
 public class Activity {
     @Id
     private String id;
-    private String userId;
+    private Long userId;
     private ActivityType type;
     private Integer duration;
     private Integer caloriesBurned;

@@ -5,6 +5,12 @@ spring:
     mongodb:
       uri: mongodb://localhost:27017/fitnessactivities
       database: fitnessactivities
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
 
 eureka:
   client:
@@ -14,6 +20,17 @@ eureka:
 
 server:
   port: 8082
+
+rabbitmq:
+  exchange:
+    name: fitness-exchange
+  queue:
+    name: activity.queue
+  routing:
+    key: activity.tracking
+
+
+
 
 
 

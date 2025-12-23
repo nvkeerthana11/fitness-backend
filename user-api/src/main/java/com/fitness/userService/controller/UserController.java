@@ -16,7 +16,7 @@ public class UserController {
     private UserService userService;
 
     @GetMapping("/{userId}")
-    public ResponseEntity<UserResponse> getUserProfile(@PathVariable String userId) {
+    public ResponseEntity<UserResponse> getUserProfile(@PathVariable Long userId) {
         return ResponseEntity.ok(userService.getUserProfile(userId));
     }
 
@@ -26,7 +26,7 @@ public class UserController {
     }
 
     @GetMapping("/{userId}/validate")
-    public ResponseEntity<Boolean> validateUser(@PathVariable String userId) {
+    public ResponseEntity<Boolean> validateUser(@PathVariable Long userId) {
         return ResponseEntity.ok(userService.existsByUserId(userId));
     }
 }

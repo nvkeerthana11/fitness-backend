@@ -1,4 +1,4 @@
-package com.fitness.activityService.model;
+package com.fitness.activityService.enums;
 
 public enum ActivityType {
     RUNNING,

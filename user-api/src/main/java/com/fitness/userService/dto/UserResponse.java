@@ -1,5 +1,25 @@
 package com.fitness.userService.dto;
 
+import com.fitness.userService.enums.MedicalConstraint;
+import com.fitness.userService.enums.UserRole;
+
 import java.time.LocalDateTime;
 
-public record UserResponse (String id, String email, String password, String firstName, String lastName, LocalDateTime createdAt,LocalDateTime updatedAt){}
+public record UserResponse(
+
+        String id,
+        String email,
+        String firstName,
+        String lastName,
+        Integer age,
+        String gender,
+        Double weightKg,
+        Double heightCm,
+        String fitnessGoal,
+        String experienceLevel,
+        MedicalConstraint medicalConstraint,
+        UserRole role,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt
+) {
+}

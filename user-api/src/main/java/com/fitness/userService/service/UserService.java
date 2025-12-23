@@ -23,13 +23,13 @@ public class UserService {
         return UserMapper.INSTANCE.toDto(userRepository.save(user));
     }
 
-    public UserResponse getUserProfile(String userId) {
+    public UserResponse getUserProfile(Long userId) {
 
         User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("user doesnt exist"));
         return UserMapper.INSTANCE.toDto(user);
     }
 
-    public Boolean existsByUserId(String userId) {
+    public Boolean existsByUserId(Long userId) {
         return userRepository.existsById(userId);
     }
 }
