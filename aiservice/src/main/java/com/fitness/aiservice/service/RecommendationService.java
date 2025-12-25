@@ -16,7 +16,7 @@ public class RecommendationService {
     }
 
 
-    public List<Recommendation> getUserRecommendation(Long userId) {
+    public List<Recommendation> getUserRecommendation(String userId) {
         return recommendationRepository.findByUserId(userId);
     }
 

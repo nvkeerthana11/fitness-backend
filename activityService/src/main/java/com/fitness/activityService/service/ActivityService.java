@@ -50,7 +50,7 @@ public class ActivityService {
         return response;
     }
 
-    public List<ActivityResponse> getUserActivity(Long userId) {
+    public List<ActivityResponse> getUserActivity(String userId) {
         List<Activity> activities = activityRepository.findByUserId(userId);
         return ActivityMapper.INSTANCE.toDto(activities);
     }

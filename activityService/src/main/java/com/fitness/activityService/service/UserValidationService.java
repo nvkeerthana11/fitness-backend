@@ -13,7 +13,7 @@ public class UserValidationService {
 
     private final WebClient userServiceWebClient;
 
-    public Mono<Boolean> validateUser(Long userId) {
+    public Mono<Boolean> validateUser(String userId) {
         return userServiceWebClient.get()
                 .uri("/api/users/{userId}/validate", userId)
                 .retrieve()

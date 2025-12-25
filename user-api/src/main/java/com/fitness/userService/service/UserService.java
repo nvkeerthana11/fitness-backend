@@ -17,19 +17,21 @@ public class UserService {
 
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.email())) {
-            throw new RuntimeException("user already exists with that email");
+            User existingUser = userRepository.findByEmail(request.email());
+            return UserMapper.INSTANCE.toDto(existingUser);
         }
         User user = UserMapper.INSTANCE.toEntity(request);
         return UserMapper.INSTANCE.toDto(userRepository.save(user));
     }
 
-    public UserResponse getUserProfile(Long userId) {
+    public UserResponse getUserProfile(String userId) {
 
         User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("user doesnt exist"));
         return UserMapper.INSTANCE.toDto(user);
     }
 
-    public Boolean existsByUserId(Long userId) {
-        return userRepository.existsById(userId);
+    public Boolean existsByKeyCloakId(String userId) {
+        return userRepository.existsByKeyCloakId(userId);
     }
+
 }

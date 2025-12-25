@@ -9,7 +9,7 @@ import java.util.Map;
 public class ActivityDto {
 
     private String id;
-    private Long userId;
+    private String userId;
     private Integer duration;
     private String type;
     private Integer caloriesBurned;

@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 public record UserResponse(
 
         String id,
+        String keyCloakId,
         String email,
         String firstName,
         String lastName,
