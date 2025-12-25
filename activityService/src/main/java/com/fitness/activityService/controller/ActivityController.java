@@ -23,7 +23,7 @@ public class ActivityController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ActivityResponse>> getUserActivity(@RequestHeader("X-User-ID") Long userId) {
+    public ResponseEntity<List<ActivityResponse>> getUserActivity(@RequestHeader("X-User-ID") String userId) {
         return ResponseEntity.ok(activityService.getUserActivity(userId));
 
     }

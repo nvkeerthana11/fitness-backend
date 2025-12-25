@@ -20,7 +20,7 @@ public class RecommendationController {
     private final RecommendationService recommendationService;
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<Recommendation>> getUserRecommendation(@PathVariable("userId") Long userId) {
+    public ResponseEntity<List<Recommendation>> getUserRecommendation(@PathVariable("userId") String userId) {
         return ResponseEntity.ok(recommendationService.getUserRecommendation(userId));
     }
 
