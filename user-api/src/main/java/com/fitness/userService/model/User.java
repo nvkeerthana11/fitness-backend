@@ -1,6 +1,5 @@
 package com.fitness.userService.model;
 
-import com.fitness.userService.enums.MedicalConstraint;
 import com.fitness.userService.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -29,22 +28,22 @@ public class User {
     private String firstName;
     private String lastName;
 
-    @Column(nullable = false)
-    private Integer age;
-
-    private String gender;
-
-    @Column(nullable = false)
-    private Double weightKg;
-
-    @Column(nullable = false)
-    private Double heightCm;
-
-    private String fitnessGoal;
-    private String experienceLevel;
-
-    @Enumerated(EnumType.STRING)
-    private MedicalConstraint medicalConstraint = MedicalConstraint.NONE;
+//    @Column(nullable = false)
+//    private Integer age;
+//
+//    private String gender;
+//
+//    @Column(nullable = false)
+//    private Double weightKg;
+//
+//    @Column(nullable = false)
+//    private Double heightCm;
+//
+//    private String fitnessGoal;
+//    private String experienceLevel;
+//
+//    @Enumerated(EnumType.STRING)
+//    private MedicalConstraint medicalConstraint = MedicalConstraint.NONE;
 
     @Enumerated(EnumType.STRING)
     private UserRole role = UserRole.USER;

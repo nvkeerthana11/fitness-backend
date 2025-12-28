@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface UserRepository extends JpaRepository<User, String> {
     boolean existsByEmail(String email);
 
-    Boolean existsByKeyCloakId(String userId);
+    boolean existsByKeyCloakId(String userId);
 
     User findByEmail(String email);
 }

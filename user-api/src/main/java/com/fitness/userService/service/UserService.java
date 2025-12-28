@@ -5,11 +5,13 @@ import com.fitness.userService.dto.UserResponse;
 import com.fitness.userService.mapper.UserMapper;
 import com.fitness.userService.model.User;
 import com.fitness.userService.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
 @Service
+@Slf4j
 public class UserService {
 
     @Autowired
@@ -30,7 +32,8 @@ public class UserService {
         return UserMapper.INSTANCE.toDto(user);
     }
 
-    public Boolean existsByKeyCloakId(String userId) {
+    public boolean existsByKeyCloakId(String userId) {
+
         return userRepository.existsByKeyCloakId(userId);
     }
 

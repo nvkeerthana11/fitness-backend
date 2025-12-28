@@ -31,10 +31,10 @@ public class ActivityService {
 
     public ActivityResponse trackActivity(ActivityRequest request) {
 
-        boolean isValidUser = Boolean.TRUE.equals(userValidationService.validateUser(request.userId()).block());
+        boolean isValidUser = Boolean.TRUE.equals(userValidationService.validateUser(request.getUserId()).block());
 
         if (!isValidUser) {
-            throw new RuntimeException("invalid user " + request.userId());
+            throw new RuntimeException("invalid user " + request.getUserId());
         }
 
         Activity activity = ActivityMapper.INSTANCE.toEntity(request);

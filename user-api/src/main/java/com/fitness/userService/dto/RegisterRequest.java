@@ -1,7 +1,7 @@
 package com.fitness.userService.dto;
 
-import com.fitness.userService.enums.MedicalConstraint;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 public record RegisterRequest(
 
@@ -9,38 +9,14 @@ public record RegisterRequest(
         @Email
         String email,
 
+        String keyCloakId,
+
         @NotBlank
         String password,
 
-        @NotBlank
         String firstName,
 
-        @NotBlank
-        String lastName,
+        String lastName
 
-        @NotNull
-        @Min(13)
-        @Max(100)
-        Integer age,
-
-        @NotBlank
-        String gender,
-
-        @NotNull
-        @DecimalMin("30.0")
-        Double weightKg,
-
-        @NotNull
-        @DecimalMin("100.0")
-        Double heightCm,
-
-        @NotBlank
-        String fitnessGoal,
-
-        @NotBlank
-        String experienceLevel,
-
-        @NotNull
-        MedicalConstraint medicalConstraint
 ) {
 }
